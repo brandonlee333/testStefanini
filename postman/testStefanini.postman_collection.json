@@ -1,0 +1,265 @@
+{
+	"info": {
+		"_postman_id": "746de98d-ae45-4bf0-8d0b-6e8cc068e1d0",
+		"name": "testStefanini",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8296300",
+		"_collection_link": "https://cloudy-sunset-4628.postman.co/workspace/myTEST~b8fad9f3-9d07-49d8-9ea7-77bf95450963/collection/8296300-746de98d-ae45-4bf0-8d0b-6e8cc068e1d0?action=share&source=collection_link&creator=8296300"
+	},
+	"item": [
+		{
+			"name": "ok",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-Correlation-Id",
+						"value": "myID"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipoProducto\": \"CORRIENTE\",\r\n    \"numeroDocumento\": \"12345\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/product-requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"product-requests"
+					]
+				},
+				"description": "Generated from cURL: \ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -H \"X-Correlation-Id: kata-001\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"AHORROS\\\",\\\"numeroDocumento\\\":\\\"12345678\\\",\\\"nombreCliente\\\":\\\"Juan Perez\\\",\\\"correo\\\":\\\"juan@email.com\\\"}\"\n\n# CORRIENTE\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CORRIENTE\\\",\\\"numeroDocumento\\\":\\\"87654321\\\",\\\"nombreCliente\\\":\\\"Maria Lopez\\\",\\\"correo\\\":\\\"maria@email.com\\\"}\"\n\n# Validación fallida\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"INVALIDO\\\",\\\"numeroDocumento\\\":\\\"123\\\"}\"\n\n# Error legado\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CDT\\\",\\\"numeroDocumento\\\":\\\"99999999\\\",\\\"nombreCliente\\\":\\\"Test\\\",\\\"correo\\\":\\\"test@email.com\\\"}\""
+			},
+			"response": []
+		},
+		{
+			"name": "fail",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-Correlation-Id",
+						"value": "kata-001"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipoProducto\": \"AHORROS\",\r\n    \"numeroDocumento\": \"99999999\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/product-requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"product-requests"
+					]
+				},
+				"description": "Generated from cURL: \ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -H \"X-Correlation-Id: kata-001\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"AHORROS\\\",\\\"numeroDocumento\\\":\\\"12345678\\\",\\\"nombreCliente\\\":\\\"Juan Perez\\\",\\\"correo\\\":\\\"juan@email.com\\\"}\"\n\n# CORRIENTE\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CORRIENTE\\\",\\\"numeroDocumento\\\":\\\"87654321\\\",\\\"nombreCliente\\\":\\\"Maria Lopez\\\",\\\"correo\\\":\\\"maria@email.com\\\"}\"\n\n# Validación fallida\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"INVALIDO\\\",\\\"numeroDocumento\\\":\\\"123\\\"}\"\n\n# Error legado\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CDT\\\",\\\"numeroDocumento\\\":\\\"99999999\\\",\\\"nombreCliente\\\":\\\"Test\\\",\\\"correo\\\":\\\"test@email.com\\\"}\""
+			},
+			"response": []
+		},
+		{
+			"name": "fail 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-Correlation-Id",
+						"value": "myID"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipoProducto\": \"AHORROS\",\r\n    \"numeroDocumento\": \"111111\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/product-requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"product-requests"
+					]
+				},
+				"description": "Generated from cURL: \ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -H \"X-Correlation-Id: kata-001\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"AHORROS\\\",\\\"numeroDocumento\\\":\\\"12345678\\\",\\\"nombreCliente\\\":\\\"Juan Perez\\\",\\\"correo\\\":\\\"juan@email.com\\\"}\"\n\n# CORRIENTE\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CORRIENTE\\\",\\\"numeroDocumento\\\":\\\"87654321\\\",\\\"nombreCliente\\\":\\\"Maria Lopez\\\",\\\"correo\\\":\\\"maria@email.com\\\"}\"\n\n# Validación fallida\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"INVALIDO\\\",\\\"numeroDocumento\\\":\\\"123\\\"}\"\n\n# Error legado\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CDT\\\",\\\"numeroDocumento\\\":\\\"99999999\\\",\\\"nombreCliente\\\":\\\"Test\\\",\\\"correo\\\":\\\"test@email.com\\\"}\""
+			},
+			"response": []
+		},
+		{
+			"name": "fail 3",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-Correlation-Id",
+						"value": "myID"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \r\n    \"numeroDocumento\": \"111111\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/product-requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"product-requests"
+					]
+				},
+				"description": "Generated from cURL: \ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -H \"X-Correlation-Id: kata-001\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"AHORROS\\\",\\\"numeroDocumento\\\":\\\"12345678\\\",\\\"nombreCliente\\\":\\\"Juan Perez\\\",\\\"correo\\\":\\\"juan@email.com\\\"}\"\n\n# CORRIENTE\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CORRIENTE\\\",\\\"numeroDocumento\\\":\\\"87654321\\\",\\\"nombreCliente\\\":\\\"Maria Lopez\\\",\\\"correo\\\":\\\"maria@email.com\\\"}\"\n\n# Validación fallida\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"INVALIDO\\\",\\\"numeroDocumento\\\":\\\"123\\\"}\"\n\n# Error legado\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CDT\\\",\\\"numeroDocumento\\\":\\\"99999999\\\",\\\"nombreCliente\\\":\\\"Test\\\",\\\"correo\\\":\\\"test@email.com\\\"}\""
+			},
+			"response": []
+		},
+		{
+			"name": "fail 4",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "X-Correlation-Id",
+						"value": "myID"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipoProducto\": \"INVALIDO\",\r\n    \"numeroDocumento\": \"1234\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/product-requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"product-requests"
+					]
+				},
+				"description": "Generated from cURL: \ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -H \"X-Correlation-Id: kata-001\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"AHORROS\\\",\\\"numeroDocumento\\\":\\\"12345678\\\",\\\"nombreCliente\\\":\\\"Juan Perez\\\",\\\"correo\\\":\\\"juan@email.com\\\"}\"\n\n# CORRIENTE\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CORRIENTE\\\",\\\"numeroDocumento\\\":\\\"87654321\\\",\\\"nombreCliente\\\":\\\"Maria Lopez\\\",\\\"correo\\\":\\\"maria@email.com\\\"}\"\n\n# Validación fallida\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"INVALIDO\\\",\\\"numeroDocumento\\\":\\\"123\\\"}\"\n\n# Error legado\ncurl -X POST http://localhost:7800/product-requests ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"tipoProducto\\\":\\\"CDT\\\",\\\"numeroDocumento\\\":\\\"99999999\\\",\\\"nombreCliente\\\":\\\"Test\\\",\\\"correo\\\":\\\"test@email.com\\\"}\""
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipoProducto\": \"AHORROS\",\r\n    \"numeroDocumento\": \"12345678\",\r\n    \"nombreCliente\": \"Juan Perez\",\r\n    \"correo\": \"juan@email.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/legacy/savings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"legacy",
+						"savings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:7800/legacy/savings",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"product_type\": \"SAVINGS\",\r\n    \"customer_id\": \"99999999\",\r\n    \"customer_name\": \"Juan Perez\",\r\n    \"email\": \"juan@email.com\",\r\n    \"source_system\": \"DIGITAL_CHANNEL\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:7800/legacy/savings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7800",
+					"path": [
+						"legacy",
+						"savings"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST http://localhost:7800/legacy/savings `\n  -H \"Content-Type: application/json\" `\n  -d '{\"product_type\":\"SAVINGS\",\"customer_id\":\"12345678\",\"customer_name\":\"Juan Perez\",\"email\":\"juan@email.com\",\"source_system\":\"DIGITAL_CHANNEL\"}'"
+			},
+			"response": []
+		}
+	]
+}

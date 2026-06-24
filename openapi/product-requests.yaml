@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: Product Integration API
+  description: |
+    REST API for financial product opening requests.
+    Implemented in IBM App Connect Enterprise 12 (ProductIntegrationApp).
+  version: 1.0.0
+servers:
+  - url: http://localhost:7800
+    description: Local ACE Integration Node (NODE1)
+paths:
+  /product-requests:
+    post:
+      summary: Create product opening request
+      operationId: createProductRequest
+      tags:
+        - Product Requests
+      parameters:
+        - name: X-Correlation-Id
+          in: header
+          required: false
+          description: Correlation identifier for end-to-end traceability
+          schema:
+            type: string
+            example: kata-test-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductRequestInput'
+            examples:
+              ahorros:
+                summary: Savings account request
+                value:
+                  tipoProducto: AHORROS
+                  numeroDocumento: "12345678"
+                  nombreCliente: Juan Perez
+                  correo: juan@email.com
+              corriente:
+                summary: Checking account request
+                value:
+                  tipoProducto: CORRIENTE
+                  numeroDocumento: "87654321"
+                  nombreCliente: Maria Lopez
+                  correo: maria@email.com
+              cdt:
+                summary: CDT request
+                value:
+                  tipoProducto: CDT
+                  numeroDocumento: "11223344"
+                  nombreCliente: Carlos Ruiz
+                  correo: carlos@email.com
+      responses:
+        '202':
+          description: Request accepted for processing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductRequestAccepted'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Legacy system or integration failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ProductRequestInput:
+      type: object
+      required:
+        - tipoProducto
+        - numeroDocumento
+        - nombreCliente
+        - correo
+      properties:
+        tipoProducto:
+          type: string
+          enum: [AHORROS, CORRIENTE, CDT]
+          description: Product type in channel format
+        numeroDocumento:
+          type: string
+          description: Customer document number
+          example: "12345678"
+        nombreCliente:
+          type: string
+          description: Customer full name
+          example: Juan Perez
+        correo:
+          type: string
+          format: email
+          description: Customer email
+          example: juan@email.com
+    ProductRequestAccepted:
+      type: object
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          example: ACCEPTED
+        correlationId:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: VALIDATION_ERROR
+        message:
+          type: string
+        correlationId:
+          type: string
+    BusinessEvent:
+      type: object
+      description: Event published to Kafka topic product-events
+      properties:
+        eventType:
+          type: string
+          example: PRODUCT_REQUEST_CREATED
+        productType:
+          type: string
+          enum: [AHORROS, CORRIENTE, CDT]
+        requestId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        correlationId:
+          type: string
